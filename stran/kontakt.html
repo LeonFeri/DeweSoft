@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kontaktni podatki podjetja Dewesoft in obrazec za povpraševanje.">
+  <title>Kontakt | Dewesoft</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="glava">
+    <div class="vsebnik">
+      <a href="index.html" class="logotip">DEWE<span>SOFT</span></a>
+      <nav class="navigacija" aria-label="Glavna navigacija">
+        <ul>
+          <li><a href="index.html">Domov</a></li>
+          <li><a href="izdelki.html">Izdelki</a></li>
+          <li><a href="o-podjetju.html">O podjetju</a></li>
+          <li><a href="kontakt.html" class="aktivna">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero mali">
+      <div class="vsebnik">
+        <span class="oznaka">Kontakt</span>
+        <h1>Stopite v stik z nami</h1>
+        <p>Potrebujete ponudbo, pomoč pri izbiri naprave ali tehnično podporo? Pišite nam.</p>
+      </div>
+    </section>
+
+    <section class="sekcija">
+      <div class="vsebnik dva-stolpca">
+        <div>
+          <h2>Obrazec za povpraševanje</h2>
+          <form class="obrazec" action="#" method="post">
+            <label for="ime">Ime in priimek</label>
+            <input type="text" id="ime" name="ime" required>
+
+            <label for="eposta">E-pošta</label>
+            <input type="email" id="eposta" name="eposta" required>
+
+            <label for="podjetje">Podjetje</label>
+            <input type="text" id="podjetje" name="podjetje">
+
+            <label for="tema">Tema</label>
+            <select id="tema" name="tema">
+              <option>Ponudba za napravo</option>
+              <option>Tehnična podpora</option>
+              <option>DewesoftX programska oprema</option>
+              <option>Kariera in praksa</option>
+              <option>Drugo</option>
+            </select>
+
+            <label for="sporocilo">Sporočilo</label>
+            <textarea id="sporocilo" name="sporocilo" required></textarea>
+
+            <button type="submit" class="gumb">Pošlji</button>
+            <p class="opomba">Obrazec je del študijskega projekta in podatkov nikamor ne pošlje.</p>
+          </form>
+        </div>
+        <div>
+          <div class="okvir">
+            <h3>Sedež podjetja</h3>
+            <p>Dewesoft d.o.o.<br>Gabrsko 11a<br>1420 Trbovlje, Slovenija</p>
+            <h3>Telefon</h3>
+            <p>+386 3 56 25 300</p>
+            <h3>E-pošta</h3>
+            <p>Prodaja: <a href="mailto:sales@dewesoft.com">sales@dewesoft.com</a><br>
+               Podpora: <a href="mailto:support@dewesoft.com">support@dewesoft.com</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sekcija siva">
+      <div class="vsebnik">
+        <h2>Pogosta vprašanja</h2>
+        <details>
+          <summary>Ali moram programsko opremo DewesoftX kupiti posebej?</summary>
+          <p>Ne. Program je priložen vsaki napravi Dewesoft brez dodatnih stroškov in letnih licenčnin.</p>
+        </details>
+        <details>
+          <summary>Kako dolga je garancija na naprave?</summary>
+          <p>Na naprave Dewesoft velja 7-letna garancija.</p>
+        </details>
+        <details>
+          <summary>Katero napravo naj izberem za meritve na prostem?</summary>
+          <p>Za zahtevne pogoje sta primerni družini KRYPTON in OBSIDIAN. Primerjavo najdete na strani <a href="izdelki.html">Izdelki</a>.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="noga">
+    <div class="vsebnik">
+      <div class="mreza">
+        <div>
+          <h3>Dewesoft d.o.o.</h3>
+          <p>Gabrsko 11a<br>1420 Trbovlje, Slovenija</p>
+        </div>
+        <div>
+          <h3>Strani</h3>
+          <ul>
+            <li><a href="index.html">Domov</a></li>
+            <li><a href="izdelki.html">Izdelki</a></li>
+            <li><a href="o-podjetju.html">O podjetju</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Kontakt</h3>
+          <ul>
+            <li>Tel.: +386 3 56 25 300</li>
+            <li><a href="mailto:sales@dewesoft.com">sales@dewesoft.com</a></li>
+            <li><a href="mailto:support@dewesoft.com">support@dewesoft.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="noga-spodaj">Študijski projekt pri predmetu ITK (FERI, Univerza v Mariboru), 2026. To ni uradna spletna stran podjetja Dewesoft.</p>
+    </div>
+  </footer>
+</body>
+</html>

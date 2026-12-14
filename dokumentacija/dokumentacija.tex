@@ -1,43 +1,102 @@
 \documentclass[a4paper,11pt]{article}
 
+% ------------------------------------------------------------
+% Paketi
+% ------------------------------------------------------------
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{babel}
 \babelprovide[import,main]{slovenian}
-\usepackage{lmodern}
-\usepackage[margin=2.5cm]{geometry}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm,headheight=14pt]{geometry}
 \usepackage{graphicx}
 \usepackage{float}
-\usepackage{caption}
+\usepackage[font=small,labelfont=it,textfont=it,labelsep=colon]{caption}
 \usepackage{booktabs}
 \usepackage{tabularx}
+\usepackage{colortbl}
 \usepackage{listings}
 \usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
+
+% Barve iz predloge FERI
+\definecolor{feri}{HTML}{006A8E}
+\definecolor{feriglava}{HTML}{4F81BD}
+\definecolor{koda}{HTML}{F2F4F7}
+
+% Povezave
+\newcommand{\repo}{https://github.com/LeonFeri/DeweSoft}
+\newcommand{\stran}{https://leonferi.github.io/DeweSoft/}
+\newcommand{\avtorja}{Nejc Toplak, Leon Bedenik}
+
+% Glava in noga (kot v predlogi): | Avtorja desno zgoraj, stran x / y spodaj na sredini
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\textcolor{feriglava}{|}~\textit{\avtorja}}
+\fancyfoot[C]{\textcolor{feri}{\small\thepage~/~\pageref*{LastPage}}}
+\renewcommand{\headrulewidth}{0pt}
+
+% Naslovi poglavij
+\titleformat{\section}{\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\section}{0pt}{20pt}{8pt}
+\titlespacing*{\subsection}{0pt}{14pt}{6pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{itemsep=2pt,topsep=4pt}
 
 \lstset{
   basicstyle=\ttfamily\small,
-  backgroundcolor=\color{gray!10},
-  frame=single,
+  backgroundcolor=\color{koda},
+  frame=none,
+  xleftmargin=8pt,
+  xrightmargin=8pt,
+  framexleftmargin=6pt,
   breaklines=true,
   columns=fullflexible,
   keepspaces=true
 }
 
-% ------------------------------------------------------------
-% TODO: vpišite imena članov in povezave
-% ------------------------------------------------------------
-\newcommand{\repo}{https://github.com/UPORABNIK/IME-REPOZITORIJA}
-\newcommand{\stran}{https://UPORABNIK.github.io/IME-REPOZITORIJA/}
-
-\title{Spletna stran za podjetje Dewesoft\\[4pt]
-\large Naloga 7: Razvoj spletne aplikacije -- ITK, FERI Maribor}
-\author{Nejc Toplak \and Ime Priimek \and Ime Priimek \and Ime Priimek}
-\date{December 2026}
+\renewcommand{\contentsname}{Kazalo vsebine}
 
 \begin{document}
 
-\maketitle
+% ============================================================
+% NASLOVNICA (po predlogi FERI)
+% ============================================================
+\begin{titlepage}
+  \thispagestyle{empty}
+  \noindent
+  \begin{minipage}[c]{0.24\textwidth}\mbox{}\end{minipage}%
+  \begin{minipage}[c]{0.52\textwidth}\centering
+    \includegraphics[width=0.75\linewidth]{slike/logo-um.png}
+  \end{minipage}%
+  \begin{minipage}[c]{0.24\textwidth}\raggedleft
+    \includegraphics[width=0.85\linewidth]{slike/logo-feri.png}
+  \end{minipage}
+
+  \vspace{4.5cm}
+  \begin{center}
+    {\fontsize{30}{36}\selectfont\bfseries Spletna stran za podjetje Dewesoft\par}
+    \vspace{1.2cm}
+    {\LARGE 7. naloga: Razvoj spletne aplikacije\par}
+  \end{center}
+
+  \vfill
+  {\large
+  \textbf{Avtorja:} \avtorja\par\vspace{4pt}
+  \textbf{Smer študija:} ITK VS\par\vspace{4pt}
+  \textbf{Študijsko leto:} 2026/27\par}
+  \vspace{1.5cm}
+\end{titlepage}
+
+\setcounter{page}{2}
 \tableofcontents
 \newpage
 
@@ -46,24 +105,24 @@
 % ============================================================
 
 Spletna stran predstavlja slovensko podjetje Dewesoft iz Trbovelj, ki razvija
-sisteme za zajem podatkov (DAQ) in programsko opremo DewesoftX. Stran smo
-izdelali na podlagi žičnih modelov in seznama funkcionalnosti iz prejšnje
+sisteme za zajem podatkov (DAQ) in programsko opremo DewesoftX. Stran sva
+izdelala na podlagi žičnih modelov in seznama funkcionalnosti iz prejšnje
 naloge. Namenjena je inženirjem in podjetjem, ki iščejo merilno opremo, ter
 študentom, ki jih zanima delo v podjetju.
 
 Stran je sestavljena iz štirih podstrani:
 
 \begin{itemize}
-  \item \textbf{Domov} -- predstavitev podjetja, ponudbe in področij uporabe,
-  \item \textbf{Izdelki} -- družine naprav SIRIUS, KRYPTON, IOLITE in OBSIDIAN
+  \item \textbf{Domov}: predstavitev podjetja, ponudbe in področij uporabe,
+  \item \textbf{Izdelki}: družine naprav SIRIUS, KRYPTON, IOLITE in OBSIDIAN
         ter program DewesoftX,
-  \item \textbf{O podjetju} -- zgodba podjetja, mejniki, vrednote in kariera,
-  \item \textbf{Kontakt} -- kontaktni podatki, obrazec za povpraševanje in
+  \item \textbf{O podjetju}: zgodba podjetja, mejniki, vrednote in kariera,
+  \item \textbf{Kontakt}: kontaktni podatki, obrazec za povpraševanje in
         pogosta vprašanja.
 \end{itemize}
 
-Objavljena stran: \url{\stran}\\
-Repozitorij: \url{\repo}
+\textbf{Objavljena stran:} \href{\stran}{\textcolor{blue}{\underline{\stran}}}\\
+\textbf{Repozitorij:} \href{\repo}{\textcolor{blue}{\underline{\repo}}}
 
 % ============================================================
 \section{Tehnični del}
@@ -71,79 +130,83 @@ Repozitorij: \url{\repo}
 
 \subsection{Struktura projekta}
 
+Repozitorij ima naslednjo strukturo:
+
 \begin{lstlisting}
 .
 |-- .github/
 |   `-- workflows/
-|       `-- pages.yml          # GitHub Action za objavo
+|       `-- pages.yml            # GitHub Action za objavo
 |-- dokumentacija/
-|   |-- dokumentacija.tex      # ta dokument
-|   |-- dokumentacija.pdf      # preveden dokument
-|   `-- slike/                 # posnetki zaslona
+|   |-- dokumentacija.tex        # dokumentacija v LaTeXu
+|   |-- dokumentacija.pdf        # preveden dokument
+|   `-- slike/                   # posnetki zaslona in logotipa
 |-- stran/
-|   |-- index.html             # zacetna stran
+|   |-- index.html               # zacetna stran
 |   |-- izdelki.html
 |   |-- o-podjetju.html
 |   |-- kontakt.html
 |   `-- css/
-|       `-- style.css          # skupno oblikovanje
+|       `-- style.css            # skupno oblikovanje
+|-- main.tex, main_1.pdf         # pregled obstojecih resitev
+|-- wireframe1_domov.png         # zicni modeli
+|-- wireframe2_izdelki.png
+|-- wireframe3_podpora.png
 |-- .gitignore
-|-- FUNKCIONALNOSTI.md         # iz prejsnje naloge
 `-- README.md
 \end{lstlisting}
 
 \begin{table}[H]
 \centering
-\caption{Namen map in datotek v repozitoriju}
-\label{tab:struktura}
-\begin{tabularx}{\textwidth}{@{}lX@{}}
-\toprule
-\textbf{Mapa / datoteka} & \textbf{Namen} \\
-\midrule
-\texttt{stran/} & vse datoteke spletne strani, ki se objavijo na GitHub Pages \\
-\texttt{stran/css/style.css} & ena CSS datoteka, ki jo uporabljajo vse strani \\
-\texttt{.github/workflows/pages.yml} & samodejna objava strani ob spremembi na veji \texttt{main} \\
-\texttt{dokumentacija/} & izvorna datoteka LaTeX, PDF in slike \\
-\texttt{.gitignore} & izključi pomožne datoteke LaTeX, sistemske datoteke in nastavitve urejevalnikov \\
-\texttt{README.md} & opis projekta in povezava do objavljene strani \\
+\small
+\begin{tabularx}{\textwidth}{@{}>{\ttfamily}p{5.2cm}X@{}}
+\rowcolor{feri}
+\textcolor{white}{\normalfont\bfseries Mapa / datoteka} & \textcolor{white}{\bfseries Namen} \\
+stran/ & vse datoteke spletne strani, ki se objavijo na GitHub Pages \\
+stran/css/style.css & ena CSS datoteka, ki jo uporabljajo vse strani \\
+.github/workflows/pages.yml & samodejna objava strani ob spremembi na veji \texttt{main} \\
+dokumentacija/ & izvorna datoteka LaTeX, PDF in posnetki zaslona \\
+.gitignore & izključi pomožne datoteke LaTeX, sistemske datoteke in nastavitve urejevalnikov \\
+README.md & opis projekta in povezava do objavljene strani \\
+main.tex, main\_1.pdf & pregled obstoječih rešitev iz prejšnje naloge \\
+wireframe*.png & žični modeli, po katerih je izdelana stran \\
 \bottomrule
 \end{tabularx}
+\caption{Namen map in datotek v repozitoriju}
+\label{tab:struktura}
 \end{table}
 
 \subsection{Opis strani in povezave med njimi}
 
 Vse strani imajo enako glavo z logotipom in navigacijo ter enako nogo.
 Navigacija vsebuje povezave \emph{Domov}, \emph{Izdelki}, \emph{O podjetju}
-in \emph{Kontakt}; povezava na trenutno odprto stran je obarvana rdeče
+in \emph{Kontakt}. Povezava na trenutno odprto stran je obarvana rdeče
 (razred \texttt{aktivna}). Logotip v glavi vedno vodi na začetno stran.
 
 \begin{itemize}
-  \item \texttt{index.html} -- naslovni del z gumboma, ki vodita na
+  \item \texttt{index.html}: naslovni del z gumboma, ki vodita na
         \emph{Izdelki} in \emph{Kontakt}, tri kartice ponudbe s povezavami na
         podstrani, številke podjetja in področja uporabe.
-  \item \texttt{izdelki.html} -- kartice štirih družin naprav, opis programa
+  \item \texttt{izdelki.html}: kartice štirih družin naprav, opis programa
         DewesoftX (sidro \texttt{\#dewesoftx}, nanj vodi povezava z začetne
         strani) in primerjalna tabela.
-  \item \texttt{o-podjetju.html} -- besedilo o podjetju, časovnica mejnikov,
+  \item \texttt{o-podjetju.html}: besedilo o podjetju, časovnica mejnikov,
         vrednote in kariera z gumbom na kontakt.
-  \item \texttt{kontakt.html} -- obrazec, kontaktni podatki in pogosta
-        vprašanja (element \texttt{details}), ki vsebujejo povezavo na
-        \emph{Izdelki}.
+  \item \texttt{kontakt.html}: obrazec, kontaktni podatki in pogosta
+        vprašanja (element \texttt{details}) s povezavo na \emph{Izdelki}.
 \end{itemize}
 
 \subsection{Uporabljene tehnologije in orodja}
 
 \begin{itemize}
-  \item \textbf{HTML5} -- vsebina in struktura strani,
-  \item \textbf{CSS3} -- oblikovanje (spremenljivke, Flexbox, Grid,
+  \item \textbf{HTML5}: vsebina in struktura strani,
+  \item \textbf{CSS3}: oblikovanje (spremenljivke, Flexbox, Grid,
         prilagoditev za mobilne zaslone z \texttt{@media}),
-  \item \textbf{Git} (Git Bash / Terminal) -- vodenje različic, vsak član na
-        svoji veji,
-  \item \textbf{GitHub} in \textbf{GitHub Pages} -- gostovanje repozitorija in
-        strani,
-  \item \textbf{GitHub Actions} -- samodejna objava,
-  \item \textbf{LaTeX} -- dokumentacija,
-  \item \textbf{Visual Studio Code} -- urejevalnik kode.
+  \item \textbf{Git} (Terminal): vodenje različic, vsak član na svoji veji,
+  \item \textbf{GitHub} in \textbf{GitHub Pages}: gostovanje repozitorija in strani,
+  \item \textbf{GitHub Actions}: samodejna objava,
+  \item \textbf{LaTeX}: dokumentacija,
+  \item \textbf{Visual Studio Code}: urejevalnik kode.
 \end{itemize}
 
 \subsection{GitHub Action}
@@ -153,20 +216,24 @@ vejo \texttt{main}, ki spremeni katero koli datoteko \texttt{.html} ali
 datoteko v mapi \texttt{stran/}. Akcija ima dva koraka: \emph{zgradi}
 (prenese repozitorij in pripravi mapo \texttt{stran} za objavo) in
 \emph{objavi} (objavi stran na GitHub Pages). Potek izvajanja je viden v
-zavihku \emph{Actions} na GitHubu.
+zavihku \emph{Actions} na GitHubu. Delovanje sva preverila tako, da sva
+spremenila naslov na začetni strani, spremembo pushala na \texttt{main} in jo
+nato videla na objavljeni strani.
 
 \subsection{Prenos projekta in odpiranje strani}
 
+Projekt prenesemo z ukazoma:
+
 \begin{lstlisting}
-git clone https://github.com/UPORABNIK/IME-REPOZITORIJA.git
-cd IME-REPOZITORIJA/stran
+git clone https://github.com/LeonFeri/DeweSoft.git
+cd DeweSoft/stran
 \end{lstlisting}
 
 Nato v brskalniku odpremo datoteko \texttt{index.html} (dvoklik). Stran lahko
 zaženemo tudi na lokalnem strežniku:
 
 \begin{lstlisting}
-python -m http.server 8000
+python3 -m http.server 8000
 \end{lstlisting}
 
 in odpremo naslov \texttt{http://localhost:8000}.
@@ -189,10 +256,10 @@ podjetja. Z gumbom \emph{Oglej si izdelke} odpre stran z izdelki, z gumbom
 \emph{Pošlji povpraševanje} pa kontaktni obrazec. Kartice v razdelku
 \emph{Kaj ponujamo} vodijo na ustrezne podstrani.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.72\textwidth]{slike/index.png}
-  \caption{Začetna stran (\texttt{index.html})}
+  \fbox{\includegraphics[width=0.66\textwidth]{slike/index.png}}
+  \caption{Začetna stran (index.html)}
   \label{fig:domov}
 \end{figure}
 
@@ -203,10 +270,10 @@ Na strani \emph{Izdelki} (slika~\ref{fig:izdelki}) obiskovalec pregleda
 izbrati napravo glede na okolje meritev. Gumb \emph{Zahtevaj ponudbo} vodi na
 kontakt.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.72\textwidth]{slike/izdelki.png}
-  \caption{Stran z izdelki (\texttt{izdelki.html})}
+  \fbox{\includegraphics[width=0.62\textwidth]{slike/izdelki.png}}
+  \caption{Stran z izdelki (izdelki.html)}
   \label{fig:izdelki}
 \end{figure}
 
@@ -215,10 +282,10 @@ kontakt.
 Stran \emph{O podjetju} (slika~\ref{fig:opodjetju}) predstavi zgodovino
 podjetja v obliki časovnice, vrednote in možnosti zaposlitve.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.66\textwidth]{slike/o-podjetju.png}
-  \caption{Stran o podjetju (\texttt{o-podjetju.html})}
+  \fbox{\includegraphics[width=0.58\textwidth]{slike/o-podjetju.png}}
+  \caption{Stran o podjetju (o-podjetju.html)}
   \label{fig:opodjetju}
 \end{figure}
 
@@ -226,21 +293,21 @@ podjetja v obliki časovnice, vrednote in možnosti zaposlitve.
 
 Na strani \emph{Kontakt} (slika~\ref{fig:kontakt}) obiskovalec izpolni
 obrazec (ime, e-pošta, podjetje, tema in sporočilo). Polja z imenom,
-e-pošto in sporočilom so obvezna; brskalnik opozori, če niso izpolnjena ali
+e-pošto in sporočilom so obvezna. Brskalnik opozori, če niso izpolnjena ali
 če e-poštni naslov ni pravilen. Obrazec je demonstracijski in podatkov ne
 pošilja. Desno so navedeni naslov, telefon in e-pošta. S klikom na
 vprašanje v razdelku \emph{Pogosta vprašanja} se odpre odgovor.
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.72\textwidth]{slike/kontakt.png}
-  \caption{Kontaktna stran (\texttt{kontakt.html})}
+  \fbox{\includegraphics[width=0.66\textwidth]{slike/kontakt.png}}
+  \caption{Kontaktna stran (kontakt.html)}
   \label{fig:kontakt}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.32\textwidth]{slike/index-mobilno.png}
+  \fbox{\includegraphics[width=0.3\textwidth]{slike/index-mobilno.png}}
   \caption{Začetna stran na mobilnem telefonu}
   \label{fig:mobilno}
 \end{figure}

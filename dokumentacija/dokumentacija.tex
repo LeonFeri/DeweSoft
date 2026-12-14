@@ -1,0 +1,248 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{babel}
+\babelprovide[import,main]{slovenian}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{gray!10},
+  frame=single,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true
+}
+
+% ------------------------------------------------------------
+% TODO: vpišite imena članov in povezave
+% ------------------------------------------------------------
+\newcommand{\repo}{https://github.com/UPORABNIK/IME-REPOZITORIJA}
+\newcommand{\stran}{https://UPORABNIK.github.io/IME-REPOZITORIJA/}
+
+\title{Spletna stran za podjetje Dewesoft\\[4pt]
+\large Naloga 7: Razvoj spletne aplikacije -- ITK, FERI Maribor}
+\author{Nejc Toplak \and Ime Priimek \and Ime Priimek \and Ime Priimek}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+% ============================================================
+\section{Opis spletne strani}
+% ============================================================
+
+Spletna stran predstavlja slovensko podjetje Dewesoft iz Trbovelj, ki razvija
+sisteme za zajem podatkov (DAQ) in programsko opremo DewesoftX. Stran smo
+izdelali na podlagi žičnih modelov in seznama funkcionalnosti iz prejšnje
+naloge. Namenjena je inženirjem in podjetjem, ki iščejo merilno opremo, ter
+študentom, ki jih zanima delo v podjetju.
+
+Stran je sestavljena iz štirih podstrani:
+
+\begin{itemize}
+  \item \textbf{Domov} -- predstavitev podjetja, ponudbe in področij uporabe,
+  \item \textbf{Izdelki} -- družine naprav SIRIUS, KRYPTON, IOLITE in OBSIDIAN
+        ter program DewesoftX,
+  \item \textbf{O podjetju} -- zgodba podjetja, mejniki, vrednote in kariera,
+  \item \textbf{Kontakt} -- kontaktni podatki, obrazec za povpraševanje in
+        pogosta vprašanja.
+\end{itemize}
+
+Objavljena stran: \url{\stran}\\
+Repozitorij: \url{\repo}
+
+% ============================================================
+\section{Tehnični del}
+% ============================================================
+
+\subsection{Struktura projekta}
+
+\begin{lstlisting}
+.
+|-- .github/
+|   `-- workflows/
+|       `-- pages.yml          # GitHub Action za objavo
+|-- dokumentacija/
+|   |-- dokumentacija.tex      # ta dokument
+|   |-- dokumentacija.pdf      # preveden dokument
+|   `-- slike/                 # posnetki zaslona
+|-- stran/
+|   |-- index.html             # zacetna stran
+|   |-- izdelki.html
+|   |-- o-podjetju.html
+|   |-- kontakt.html
+|   `-- css/
+|       `-- style.css          # skupno oblikovanje
+|-- .gitignore
+|-- FUNKCIONALNOSTI.md         # iz prejsnje naloge
+`-- README.md
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\caption{Namen map in datotek v repozitoriju}
+\label{tab:struktura}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Mapa / datoteka} & \textbf{Namen} \\
+\midrule
+\texttt{stran/} & vse datoteke spletne strani, ki se objavijo na GitHub Pages \\
+\texttt{stran/css/style.css} & ena CSS datoteka, ki jo uporabljajo vse strani \\
+\texttt{.github/workflows/pages.yml} & samodejna objava strani ob spremembi na veji \texttt{main} \\
+\texttt{dokumentacija/} & izvorna datoteka LaTeX, PDF in slike \\
+\texttt{.gitignore} & izključi pomožne datoteke LaTeX, sistemske datoteke in nastavitve urejevalnikov \\
+\texttt{README.md} & opis projekta in povezava do objavljene strani \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Opis strani in povezave med njimi}
+
+Vse strani imajo enako glavo z logotipom in navigacijo ter enako nogo.
+Navigacija vsebuje povezave \emph{Domov}, \emph{Izdelki}, \emph{O podjetju}
+in \emph{Kontakt}; povezava na trenutno odprto stran je obarvana rdeče
+(razred \texttt{aktivna}). Logotip v glavi vedno vodi na začetno stran.
+
+\begin{itemize}
+  \item \texttt{index.html} -- naslovni del z gumboma, ki vodita na
+        \emph{Izdelki} in \emph{Kontakt}, tri kartice ponudbe s povezavami na
+        podstrani, številke podjetja in področja uporabe.
+  \item \texttt{izdelki.html} -- kartice štirih družin naprav, opis programa
+        DewesoftX (sidro \texttt{\#dewesoftx}, nanj vodi povezava z začetne
+        strani) in primerjalna tabela.
+  \item \texttt{o-podjetju.html} -- besedilo o podjetju, časovnica mejnikov,
+        vrednote in kariera z gumbom na kontakt.
+  \item \texttt{kontakt.html} -- obrazec, kontaktni podatki in pogosta
+        vprašanja (element \texttt{details}), ki vsebujejo povezavo na
+        \emph{Izdelki}.
+\end{itemize}
+
+\subsection{Uporabljene tehnologije in orodja}
+
+\begin{itemize}
+  \item \textbf{HTML5} -- vsebina in struktura strani,
+  \item \textbf{CSS3} -- oblikovanje (spremenljivke, Flexbox, Grid,
+        prilagoditev za mobilne zaslone z \texttt{@media}),
+  \item \textbf{Git} (Git Bash / Terminal) -- vodenje različic, vsak član na
+        svoji veji,
+  \item \textbf{GitHub} in \textbf{GitHub Pages} -- gostovanje repozitorija in
+        strani,
+  \item \textbf{GitHub Actions} -- samodejna objava,
+  \item \textbf{LaTeX} -- dokumentacija,
+  \item \textbf{Visual Studio Code} -- urejevalnik kode.
+\end{itemize}
+
+\subsection{GitHub Action}
+
+Datoteka \texttt{.github/workflows/pages.yml} se zažene ob vsakem pushu na
+vejo \texttt{main}, ki spremeni katero koli datoteko \texttt{.html} ali
+datoteko v mapi \texttt{stran/}. Akcija ima dva koraka: \emph{zgradi}
+(prenese repozitorij in pripravi mapo \texttt{stran} za objavo) in
+\emph{objavi} (objavi stran na GitHub Pages). Potek izvajanja je viden v
+zavihku \emph{Actions} na GitHubu.
+
+\subsection{Prenos projekta in odpiranje strani}
+
+\begin{lstlisting}
+git clone https://github.com/UPORABNIK/IME-REPOZITORIJA.git
+cd IME-REPOZITORIJA/stran
+\end{lstlisting}
+
+Nato v brskalniku odpremo datoteko \texttt{index.html} (dvoklik). Stran lahko
+zaženemo tudi na lokalnem strežniku:
+
+\begin{lstlisting}
+python -m http.server 8000
+\end{lstlisting}
+
+in odpremo naslov \texttt{http://localhost:8000}.
+
+% ============================================================
+\section{Navodila za uporabo}
+% ============================================================
+
+\subsection{Premikanje po strani}
+
+Obiskovalec se med stranmi premika z navigacijo v glavi, ki je ob drsenju
+vedno vidna na vrhu zaslona. Iste povezave so tudi v nogi strani. Na manjših
+zaslonih (telefon) se navigacija postavi pod logotip
+(slika~\ref{fig:mobilno}).
+
+\subsection{Začetna stran}
+
+Na začetni strani (slika~\ref{fig:domov}) obiskovalec dobi kratek pregled
+podjetja. Z gumbom \emph{Oglej si izdelke} odpre stran z izdelki, z gumbom
+\emph{Pošlji povpraševanje} pa kontaktni obrazec. Kartice v razdelku
+\emph{Kaj ponujamo} vodijo na ustrezne podstrani.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\textwidth]{slike/index.png}
+  \caption{Začetna stran (\texttt{index.html})}
+  \label{fig:domov}
+\end{figure}
+
+\subsection{Izdelki}
+
+Na strani \emph{Izdelki} (slika~\ref{fig:izdelki}) obiskovalec pregleda
+štiri družine naprav in prednosti programa DewesoftX. Tabela na dnu pomaga
+izbrati napravo glede na okolje meritev. Gumb \emph{Zahtevaj ponudbo} vodi na
+kontakt.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\textwidth]{slike/izdelki.png}
+  \caption{Stran z izdelki (\texttt{izdelki.html})}
+  \label{fig:izdelki}
+\end{figure}
+
+\subsection{O podjetju}
+
+Stran \emph{O podjetju} (slika~\ref{fig:opodjetju}) predstavi zgodovino
+podjetja v obliki časovnice, vrednote in možnosti zaposlitve.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.66\textwidth]{slike/o-podjetju.png}
+  \caption{Stran o podjetju (\texttt{o-podjetju.html})}
+  \label{fig:opodjetju}
+\end{figure}
+
+\subsection{Kontakt}
+
+Na strani \emph{Kontakt} (slika~\ref{fig:kontakt}) obiskovalec izpolni
+obrazec (ime, e-pošta, podjetje, tema in sporočilo). Polja z imenom,
+e-pošto in sporočilom so obvezna; brskalnik opozori, če niso izpolnjena ali
+če e-poštni naslov ni pravilen. Obrazec je demonstracijski in podatkov ne
+pošilja. Desno so navedeni naslov, telefon in e-pošta. S klikom na
+vprašanje v razdelku \emph{Pogosta vprašanja} se odpre odgovor.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\textwidth]{slike/kontakt.png}
+  \caption{Kontaktna stran (\texttt{kontakt.html})}
+  \label{fig:kontakt}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.32\textwidth]{slike/index-mobilno.png}
+  \caption{Začetna stran na mobilnem telefonu}
+  \label{fig:mobilno}
+\end{figure}
+
+\end{document}

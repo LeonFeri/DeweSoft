@@ -1,0 +1,47 @@
+name: Objava spletne strani na GitHub Pages
+
+# Akcija se zažene ob vsakem pushu na vejo main, ki spremeni HTML datoteke
+# (ali CSS v mapi stran). Ročni zagon je mogoč v zavihku Actions.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "**.html"
+      - "stran/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  zgradi:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prenos repozitorija
+        uses: actions/checkout@v4
+
+      - name: Nastavitev GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Priprava strani za objavo (mapa stran)
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./stran
+
+  objavi:
+    needs: zgradi
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.objava.outputs.page_url }}
+    steps:
+      - name: Objava na GitHub Pages
+        id: objava
+        uses: actions/deploy-pages@v4

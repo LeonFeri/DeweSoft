@@ -33,9 +33,9 @@ Preverimo, da obrazec za povpraševanje ne dovoli oddaje, dokler obvezno polje *
 2. Počakajte, da se naloži stran z naslovom **Stopite v stik z nami**.
 3. Kliknite v polje **Ime in priimek** in vpišite `Testni Uporabnik`.
 4. Polje **E-pošta** pustite prazno.
-5. Kliknite v polje **Podjetje** in vpišite `FERI`.
-6. V spustnem seznamu **Tema** izberite `Tehnična podpora`.
-7. Kliknite v polje **Sporočilo** in vpišite `Testno sporočilo`.
+5. Dvakrat pritisnite tipko **Tab**, da pridete v polje **Podjetje**, in vpišite `FERI`.
+6. Pritisnite **Tab** (polje **Tema**) in enkrat puščico navzdol, da izberete `Tehnična podpora`.
+7. Pritisnite **Tab** in v polje **Sporočilo** vpišite `Testno sporočilo`.
 8. Kliknite gumb **Pošlji** pod obrazcem.
 9. Opazujte stran in polje **E-pošta**.
 
